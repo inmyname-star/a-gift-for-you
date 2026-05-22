@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 For You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght=800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#f0ece4;font-family:'Nunito',sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;overflow:hidden;
+  background-image:
+    radial-gradient(ellipse at 15% 15%,#ffd6e0 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#d0e8ff 0%,transparent 45%);
+}
+
+/* ===== SCREENS ===== */
+.screen{
+  display:none;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;
+  padding:20px;max-width:440px;width:100%;
+  animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.screen.active{display:flex;}
+
+@keyframes popIn{from{opacity:0;transform:scale(0.78) translateY(28px);}to{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg);}50%{transform:translateY(-10px) rotate(1.5deg);}}
+@keyframes shake{0%,100%{transform:rotate(0);}15%{transform:rotate(-7deg) translateX(-10px);}30%{transform:rotate(7deg) translateX(10px);}45%{transform:rotate(-5deg) translateX(-6px);}60%{transform:rotate(5deg) translateX(6px);}75%{transform:rotate(-2deg);}}
+@keyframes tada{0%{transform:scale(1);}10%,20%{transform:scale(.9) rotate(-4deg);}30%,50%,70%,90%{transform:scale(1.1) rotate(4deg);}40%,60%,80%{transform:scale(1.1) rotate(-4deg);}100%{transform:scale(1);}}
+@keyframes confettiFall{0%{transform:translateY(-5vh) rotate(0);opacity:1;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+@keyframes heartRise{0%{transform:translateY(0) scale(0);opacity:1;}70%{opacity:1;}100%{transform:translateY(-130px) scale(1.4);opacity:0;}}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+
+/* ===== MEME IMAGES ===== */
+.media-container {
+  width:clamp(200px,60vw,290px);
+  height:clamp(200px,60vw,290px);
+  margin-bottom:20px;
+  border-radius:20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0,0,0,0.12);
+  background: #fff;
+}
+
+.media-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#s1 .media-container{animation:float 3s ease-in-out infinite;}
+#s2 .media-container{animation:shake 0.65s ease-in-out infinite;}
+#s3 .media-container{animation:tada 1.2s ease-in-out infinite;}
+
+/* ===== TITLE ===== */
+h1{
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(2.3rem,8vw,3rem);
+  letter-spacing:3px;color:#111827;
+  line-height:1.05;margin-bottom:20px;
+  text-shadow:3px 3px 0 rgba(0,0,0,0.07);
+}
+
+/* ===== BUTTONS ===== */
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn{
+  font-family:'Bebas Neue',cursive;
+  font-size:1.4rem;letter-spacing:2px;
+  padding:12px 36px;border:none;border-radius:50px;
+  cursor:pointer;
+  background:#2563eb;color:#fff;
+  box-shadow:0 5px 0 #1e40af,0 8px 22px rgba(37,99,235,0.35);
+  transition:transform 0.15s,box-shadow 0.15s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #1e40af,0 14px 28px rgba(37,99,235,0.35);}
+.btn:active{transform:scale(0.93)!important;}
+
+#noBtn{transition:all 0.28s cubic-bezier(0.34,1.56,0.64,1);}
+#noBtn.away{position:fixed;z-index:9999;}
+
+.next-btn{
+  position:fixed;bottom:22px;right:22px;
+  font-family:'Bebas Neue',cursive;font-size:1.3rem;letter-spacing:2px;
+  padding:12px 28px;border:none;border-radius:50px;
+  background:#2563eb;color:#fff;cursor:pointer;z-index:100;
+  box-shadow:0 5px 0 #1e40af,0 8px 22px rgba(37,99,235,0.4);
+  animation:pulse 1.8s ease-in-out infinite;
+}
+.next-btn:hover{transform:translateY(-3px);animation:none;}
+
+.cp,.hp{position:fixed;pointer-events:none;z-index:9999;}
+
+/* ===== FINAL VIDEO SCREEN ===== */
+#s4{
+  position:fixed;inset:0;
+  background:#000;
+  display:none;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:0;max-width:100%;width:100%;
+  overflow:hidden;
+  animation:fadeIn 1s ease;
+}
+#s4.active{display:flex;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+#s4::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 30% 40%,rgba(37,99,235,0.15) 0%,transparent 55%),
+    radial-gradient(ellipse at 70% 60%,rgba(139,92,246,0.1) 0%,transparent 55%);
+  z-index:2;
+  pointer-events: none;
+}
+
+.video-wrap{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: black;
+}
+
+#localVideo{
+  width:90%;
+  height:90%;
+  object-fit: contain;
+}
+
+.message-overlay {
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 20;
+  pointer-events: none;
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(2.4rem,9vw,3.8rem);
+  letter-spacing:4px;
+  color:#ffffff;
+  text-shadow:0 0 20px rgba(147,197,253,0.8),0 0 40px rgba(37,99,235,0.5);
+}
+
+.video-ctrl{
+  position:absolute;bottom:20px;right:24px;
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background 0.2s;z-index:30;
+}
+.video-ctrl:hover{background:rgba(255,255,255,0.25);}
+.video-ctrl svg{fill:#fff;width:18px;height:18px;}
+
+.particle{
+  position:absolute;border-radius:50%;pointer-events:none;
+  animation:particleFloat linear infinite;opacity:0.3;
+  z-index:3;
+}
+@keyframes particleFloat{
+  0%{transform:translateY(0) translateX(0) scale(1);opacity:0;}
+  20%{opacity:0.4;}
+  100%{transform:translateY(-100vh) translateX(var(--dx)) scale(0.3);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="screen active" id="s1">
+  <h1>PLS ACCEPT THE GIFT 🎁</h1>
+  <div class="media-container" id="media1">
+    <img src="my_cat_initialgift.jpg" alt="Initial Gift Request">
+  </div>
+  <div class="row">
+    <button class="btn" onclick="goYes()">YES 💝</button>
+    <button class="btn" id="noBtn" onclick="tryEscape()">NO</button>
+  </div>
+</div>
+
+<div class="screen" id="s2">
+  <h1>HOW DARE YOU!</h1>
+  <div class="media-container" id="media2">
+    <img src="my_cat_angry.jpg" alt="Angry Reaction">
+  </div>
+  <div class="row">
+    <button class="btn" style="animation:pulse 1.6s ease-in-out infinite" onclick="goBack()">TRY AGAIN</button>
+  </div>
+</div>
+
+<div class="screen" id="s3">
+  <h1>THAT'S MY GOOD GIRL 🌹</h1>
+  <div class="media-container" id="media3">
+    <img src="my_cat_goodgirl.jpg" alt="Good Girl Approval">
+  </div>
+  <button class="next-btn" onclick="goLyrics()">NEXT →</button>
+</div>
+
+<div class="screen" id="s4">
+  <div class="video-wrap">
+    <video id="localVideo" playsinline webkit-playsinline>
+      <source src="i_found_her_final.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <div class="message-overlay">♡</div>
+  <button class="video-ctrl" id="ctrlBtn" onclick="toggleAudio()">
+    <svg id="ctrlIco" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+</div>
+
+<script>
+// ============================================================
+// SCREEN CONTROL & BUTTON LOGIC
+// ============================================================
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+let noPresses=0;
+function tryEscape(){
+  noPresses++;
+  if(noPresses>=3){
+    show('s2');
+    noPresses=0;
+    return;
+  }
+  const btn=document.getElementById('noBtn');
+  btn.classList.add('away');
+  const bw=btn.offsetWidth, bh=btn.offsetHeight;
+  const x=Math.random()*(window.innerWidth-bw-20)+10;
+  const y=Math.random()*(window.innerHeight-bh-20)+10;
+  btn.style.left=x+'px';
+  btn.style.top=y+'px';
+}
+
+function goBack(){
+  const btn=document.getElementById('noBtn');
+  btn.classList.remove('away');
+  btn.style.left=''; btn.style.top='';
+  show('s1');
+}
+
+function goYes(){
+  spawnConfetti();
+  spawnHearts();
+  setTimeout(()=>show('s3'),300);
+}
+
+function goLyrics(){
+  show('s4');
+  spawnParticles();
+  
+  const video = document.getElementById('localVideo');
+  video.play().then(() => {
+    audioPlaying = true;
+    updateCtrl();
+  }).catch(err => {
+    console.log("Video playback pending user interaction:", err);
+  });
+}
+
+// ============================================================
+// EFFECTS (CONFETTI, HEARTS, PARTICLES)
+// ============================================================
+function spawnConfetti(){
+  const cols=['#2563eb','#f472b6','#fbbf24','#34d399','#a78bfa','#fb7185','#38bdf8'];
+  for(let i=0;i<75;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div');
+      c.className='cp';
+      c.style.cssText=`left:${Math.random()*100}vw;top:-20px;
+        width:${6+Math.random()*9}px;height:${6+Math.random()*9}px;
+        background:${cols[~~(Math.random()*cols.length)]};
+        border-radius:${Math.random()>.5?'50%':'3px'};
+        animation:confettiFall ${2+Math.random()*2.5}s linear forwards;`;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),5000);
+    },i*30);
+  }
+}
+
+function spawnHearts(){
+  const em=['💙','💝','💖','✨','🌸','💫','🎀','🌹'];
+  for(let i=0;i<12;i++){
+    setTimeout(()=>{
+      const h=document.createElement('div');
+      h.className='hp';
+      h.style.cssText=`font-size:${1.4+Math.random()}rem;
+        left:${20+Math.random()*60}vw;bottom:20vh;
+        animation:heartRise 1.4s ease-out forwards;`;
+      h.textContent=em[~~(Math.random()*em.length)];
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),1600);
+    },i*60);
+  }
+}
+
+function spawnParticles(){
+  const cols=['#3b82f6','#a78bfa','#f9a8d4','#38bdf8'];
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const size=3+Math.random()*5;
+    p.style.cssText=`
+      width:${size}px;height:${size}px;
+      background:${cols[~~(Math.random()*cols.length)]};
+      left:${Math.random()*100}vw;
+      bottom:${Math.random()*20}vh;
+      --dx:${(Math.random()-0.5)*120}px;
+      animation-duration:${4+Math.random()*6}s;
+      animation-delay:${Math.random()*4}s;
+    `;
+    document.getElementById('s4').appendChild(p);
+  }
+}
+
+// ============================================================
+// NATIVE VIDEO CONTROLS
+// ============================================================
+let audioPlaying = false;
+const videoEl = document.getElementById('localVideo');
+
+function toggleAudio(){
+  audioPlaying = !audioPlaying;
+  if(audioPlaying){
+    videoEl.play();
+  }else{
+    videoEl.pause();
+  }
+  updateCtrl();
+}
+
+function updateCtrl(){
+  document.getElementById('ctrlIco').innerHTML = audioPlaying
+    ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+    : '<path d="M8 5v14l11-7z"/>';
+}
+
+videoEl.addEventListener('play', () => { audioPlaying = true; updateCtrl(); });
+videoEl.addEventListener('pause', () => { audioPlaying = false; updateCtrl(); });
+</script>
+
+</body>
+</html>
